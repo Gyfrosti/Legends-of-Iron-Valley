@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legends of Iron Valley</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <main class="page">
+        <section class="hud" id="hud">
+            <div class="hud__item">Уровень: <span id="hud-level">1</span></div>
+            <div class="hud__item">HP: <span id="hud-hp">100 / 100</span></div>
+            <div class="hud__item">RPG lvl: <span id="hud-rpg-level">1</span></div>
+            <div class="hud__item">XP: <span id="hud-xp">0 / 100</span></div>
+            <div class="hud__item">Урон: <span id="hud-damage">15</span></div>
+            <div class="hud__item">Кристаллы: <span id="hud-crystals">0</span></div>
+            <div class="hud__item">Баланс: <span id="hud-bank">0</span></div>
+        </section>
+
+        <section class="game-shell">
+            <canvas id="game-canvas" width="1280" height="720"></canvas>
+            <button class="shell-btn hidden" id="menu-btn" type="button">Меню (Esc)</button>
+
+            <div class="overlay overlay--menu" id="menu-screen">
+                <div class="panel panel--menu">
+                    <h1>Legends of Iron Valley</h1>
+                    <p>
+                        Яркое RPG-приключение в стиле платформера: уровни, сюжет, стрельба,
+                        боссы каждые 10 этапов и прокачка героя.
+                    </p>
+                    <p class="wallet">Кристаллы профиля: <span id="menu-bank">0</span></p>
+                    <div class="class-picker">
+                        <button class="btn btn--class active" data-class="ranger">Рейнджер</button>
+                        <button class="btn btn--class" data-class="guardian">Страж</button>
+                    </div>
+                    <div class="menu-actions">
+                        <button class="btn btn--accent" id="start-btn">Начать игру</button>
+                        <button class="btn" id="open-shop-btn">Магазин скинов</button>
+                    </div>
+                    <p class="controls">
+                        A/D или ←/→ — бег, Space — прыжок, J — стрельба, Shift — рывок, Esc — пауза.
+                    </p>
+                </div>
+            </div>
+
+            <div class="overlay overlay--dialogue hidden" id="dialogue-screen">
+                <div class="panel panel--dialogue">
+                    <h2 id="dialogue-title">Сюжет</h2>
+                    <p id="dialogue-text"></p>
+                    <button class="btn btn--accent" id="dialogue-next-btn">Дальше</button>
+                </div>
+            </div>
+
+            <div class="overlay overlay--upgrade hidden" id="upgrade-screen">
+                <div class="panel panel--upgrade">
+                    <h2>Новая сила</h2>
+                    <p>Выбери улучшение для героя:</p>
+                    <div class="upgrade-grid">
+                        <button class="btn upgrade-btn" data-upgrade="hp">+25 к максимальному HP</button>
+                        <button class="btn upgrade-btn" data-upgrade="damage">+4 к урону выстрела</button>
+                        <button class="btn upgrade-btn" data-upgrade="firerate">Быстрее стрельба</button>
+                        <button class="btn upgrade-btn" data-upgrade="speed">+0.4 к скорости бега</button>
+                        <button class="btn upgrade-btn" data-upgrade="jump">+1 к высоте прыжка</button>
+                        <button class="btn upgrade-btn" data-upgrade="dash">Усиленный рывок</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="pause-screen">
+                <div class="panel panel--small">
+                    <h2>Пауза</h2>
+                    <p>гра остановлена.</p>
+                    <div class="menu-actions">
+                        <button class="btn btn--accent" id="resume-btn">Продолжить</button>
+                        <button class="btn" id="pause-shop-btn">Магазин скинов</button>
+                        <button class="btn" id="exit-menu-btn">Выйти в главное меню</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overlay hidden" id="shop-screen">
+                <div class="panel panel--shop">
+                    <h2>Магазин скинов</h2>
+                    <p>Покупай скины за кристаллы и экипируй в один клик.</p>
+                    <p class="wallet">Баланс: <span id="shop-bank">0</span> кристаллов</p>
+                    <div class="shop-section">
+                        <h3> </h3>
+                        <div class="shop-grid" id="shop-grid"></div>
+                    </div>
+                    <div class="shop-section">
+                        <h3> </h3>
+                        <div class="shop-grid" id="weapon-shop-grid"></div>
+                    </div>
+                    <div class="menu-actions">
+                        <button class="btn btn--accent" id="close-shop-btn">Закрыть</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overlay overlay--result hidden" id="result-screen">
+                <div class="panel panel--small">
+                    <h2 id="result-title">Конец</h2>
+                    <p id="result-text"></p>
+                    <button class="btn btn--accent" id="restart-btn">грать снова</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{% static 'js/game.js' %}"></script>
+</body>
+</html>
+
